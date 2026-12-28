@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse, json, subprocess
 from pathlib import Path
 
-REQUIRED=["gpt-project.yaml","project-status.yaml","PROJECT.md","STATUS.md","docs/development-plan.md","runtime-parity.yaml","tests/test-manifest.yaml","knowledge-upload/project-template-bundle.md","portable/romanprojekt.zip"]
+REQUIRED=["gpt-project.yaml","project-status.yaml","PROJECT.md","STATUS.md","docs/development-plan.md","runtime-parity.yaml","tests/test-manifest.yaml","knowledge-upload/project-template-bundle.md","portable/romanprojekt-template.json"]
 
 def run(root:Path)->dict:
     findings=[]

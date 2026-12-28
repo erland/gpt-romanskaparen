@@ -460,8 +460,9 @@ skills:
     description: Starta projekt, synopsis, premiss och kapitelplan
     source: src/instructions/skills/romanplanering/behavior.md
     assets:
-    - portable/romanprojekt.zip
+    - portable/romanprojekt-template.json
     scripts:
+    - scripts/materialize_roman_template.py
     - templates/romanprojekt/scripts/project_integrity.py
     references:
     - knowledge-upload/05-projektstruktur-och-synk.md
@@ -487,8 +488,9 @@ skills:
     description: Arbeta med ZIP, manifest, revisioner och integritetsverifiering
     source: src/instructions/skills/revisionssakerhet/behavior.md
     assets:
-    - portable/romanprojekt.zip
+    - portable/romanprojekt-template.json
     scripts:
+    - scripts/materialize_roman_template.py
     - templates/romanprojekt/scripts/project_integrity.py
     references:
     - knowledge-upload/05-projektstruktur-och-synk.md
@@ -513,6 +515,8 @@ engine:
   resources:
   - templates/romanprojekt
   - scripts/test_project_integrity_contract.py
+  - scripts/materialize_roman_template.py
+  - portable/romanprojekt-template.json
   selftest: scripts/test_project_integrity_contract.py
   required_files:
   - templates/romanprojekt/scripts/project_integrity.py

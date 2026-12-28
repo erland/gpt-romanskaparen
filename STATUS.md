@@ -1,7 +1,7 @@
-# Status – Romanskaparen 1.4.0
+# Status – Romanskaparen 1.4.1
 
-Migrerad till GPT Byggaren 1.7.1. Sex distributionsmål plus projekt och Engine.
+Version 1.4.0 är mergad och taggad. Vid verklig Claude-import rapporterade användaren att den nästlade romanmall-ZIP:en blockerades. Patch 1.4.1 ersätter den med klartext-JSON och en deterministisk materialiserare utan att ändra någon av de 30 kanoniska mallfilerna.
 
-Lokal bygg- och strukturverifiering genomförd. Källans romanprojektmall och integritetsverktyg är bevarade byte-identiskt. Projektmodell, transaktioner, kapitelisolering och exportregler bevarade; en portabel mallresurs tillagd för att bevara inbäddade GitHub Actions utan att bryta Claude Plugin-valideringen.
+Lokalt verifierat: byte-identisk materialisering, init/verify, avvisning av felaktiga hashvärden eller osäkra sökvägar samt frånvaro av nästlade ZIP-filer i samtliga åtta arkiv. Claude-import av den nya versionen är ännu inte verifierad i värdmiljön.
 
-Ingen GitHub-merge, release eller live-värdtest har utförts. Nästa: överför källpaket till GitHub, granska diff och kör CI, därefter test av respektive runtime innan release.
+Nästa: granska patch-PR, kör GitHub CI, publicera v1.4.1 och testa faktisk Claude-import.

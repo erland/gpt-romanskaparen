@@ -2,12 +2,12 @@ schema_version: 1
 project:
   id: romanskaparen
   name: Romanskaparen
-  product_version: 1.4.0
+  product_version: 1.4.1
 plan:
   path: docs/development-plan.md
   total_steps: 6
 progress:
-  current_phase: migration_local_verified
+  current_phase: nested_archive_patch_local_verified
   current_step: 6
   last_completed_step: 6
   completed_steps:
@@ -22,16 +22,17 @@ state:
   overall: pass
   blocking_issues: []
   warnings:
-  - GitHub CI och faktisk värdmiljöparitet ej verifierade.
+  - Ny Claude-import ej verifierad; GitHub CI återstår.
 validation:
   last_result: pass
-  details: Lokal deterministisk verifiering, inte live-runtime.
+  details: Lokala distributions-, mallmaterialiserings- och integritetstester; ingen
+    nästlad ZIP. Claude-import återstår.
 project_hygiene:
   last_result: pass
   details: Kanonisk hygien samt granskning av ersatta legacy-byggare.
 release:
   state: pending_host_verification
-  version: 1.4.0
+  version: 1.4.1
   artifacts:
   - project_zip
   - chat_zip
@@ -44,9 +45,9 @@ release:
   - sha256_checksums
   - delivery_manifest
 next_step:
-  recommended: github_review_and_ci
-  title: Överför migrerat källpaket och kör CI
-  reason: Lokal verifiering klar; faktisk GitHub CI och live-hosttester återstår.
+  recommended: patch_review_ci_and_import
+  title: Granska patch-PR, kör CI och testa Claude-import
+  reason: 1.4.0 hade nästlad ZIP som Claude avvisade.
 resume:
   supported: true
   required_files:
@@ -55,6 +56,7 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Lokalt migrerat, inväntar GitHub-granskning och hostverifiering.
+  human_readable_status: Patch 1.4.1 lokalt verifierad; GitHub CI och Claude-import
+    återstår.
 delivery:
   mode: github
