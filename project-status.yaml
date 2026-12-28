@@ -2,58 +2,59 @@ schema_version: 1
 project:
   id: romanskaparen
   name: Romanskaparen
-  product_version: 1.0.0
+  product_version: 1.4.0
 plan:
-  path: docs/gpt-builder-1.5-migration-plan.md
-  total_steps: 5
+  path: docs/development-plan.md
+  total_steps: 6
 progress:
-  current_phase: plugin_modernization_gpt_builder_1_5_1
-  current_step: 5
-  last_completed_step: 5
+  current_phase: migration_local_verified
+  current_step: 6
+  last_completed_step: 6
   completed_steps:
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
   skipped_steps: []
 state:
   overall: pass
   blocking_issues: []
-  warnings: []
+  warnings:
+  - GitHub CI och faktisk värdmiljöparitet ej verifierade.
 validation:
   last_result: pass
-  details: GPT Builder stateful lint, testkontrakt, project_integrity state-transition-tester och befintlig releasekedja är baslinje. OpenAI Plugin 1.5.1-justeringen valideras i aktuell PR inklusive distribution, parity, release readiness och reproducibility.
+  details: Lokal deterministisk verifiering, inte live-runtime.
 project_hygiene:
   last_result: pass
-  details: Genererade dist/build/cache/temp-artefakter ignoreras och är inte versionshanterade.
+  details: Kanonisk hygien samt granskning av ersatta legacy-byggare.
 release:
-  state: ready
-  version: 1.0.0
+  state: pending_host_verification
+  version: 1.4.0
   artifacts:
-    - project_zip
-    - chat_zip
-    - custom_gpt_zip
-    - opencode_zip
-    - sha256_checksums
-    - delivery_manifest
-  runtime_status:
-    chatgpt_chat: ready_active
-    chatgpt_custom: ready_active
-    opencode: ready_active
-    claude_project: reduced_inactive
-    openai_plugin: ready_runtime_dependent
-  note: GPT Builder 1.5.1-pluginjusteringen är implementerad och ska mergeas efter grön PR-CI.
+  - project_zip
+  - chat_zip
+  - plugin_zip
+  - claude_project_zip
+  - claude_skills_zip
+  - claude_plugin_zip
+  - opencode_zip
+  - engine_zip
+  - sha256_checksums
+  - delivery_manifest
 next_step:
-  recommended: validate_and_merge
-  title: Validera och mergea OpenAI Plugin
-  reason: OpenAI Plugin är aktiverad som stateful ready_runtime_dependent peer-runtime med required host archive/workspace/execution och project_integrity.py som required script resource.
+  recommended: github_review_and_ci
+  title: Överför migrerat källpaket och kör CI
+  reason: Lokal verifiering klar; faktisk GitHub CI och live-hosttester återstår.
 resume:
   supported: true
   required_files:
-    - gpt-project.yaml
-    - project-status.yaml
-    - docs/gpt-builder-1.5-migration-plan.md
-    - STATUS.md
-    - PROJECT.md
-  human_readable_status: GPT Byggaren 1.5.1-pluginjusteringen är implementerad och valideras i aktuell PR.
+  - gpt-project.yaml
+  - project-status.yaml
+  - docs/development-plan.md
+  - STATUS.md
+  - PROJECT.md
+  human_readable_status: Lokalt migrerat, inväntar GitHub-granskning och hostverifiering.
+delivery:
+  mode: github

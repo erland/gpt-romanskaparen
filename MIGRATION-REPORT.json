@@ -48,11 +48,11 @@
     "source_type": "directory",
     "source_unchanged": true,
     "project_root": ".",
-    "destination": "/mnt/data/migrate_work/romanskaparen-migrated"
+    "destination": "/workspace/scratch/0fff9c696049/migrated"
   },
   "custom_gpt_retirement": {
-    "result": "changed",
-    "previously_enabled": true,
+    "result": "no_changes",
+    "previously_enabled": false,
     "legacy_configuration_preserved": true,
     "automatic_plugin_conversion": false
   },
@@ -60,8 +60,6 @@
     "status": "review_required",
     "project_contract_present": true,
     "issues": [
-      "Legacy runtime.openai_plugin needs explicit mapping to runtime.plugin",
-      "No modern build_system.runtime_targets are declared",
       "Previously enabled runtimes require independent parity review",
       "Canonical instructions missing from expected modern source path"
     ],
@@ -73,8 +71,23 @@
         "scripts/build_opencode_runtime.py",
         "scripts/build_project_package.py",
         "scripts/final_project_hygiene.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/activate_modular_skills.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/legacy_engine_assessment.py",
+        "scripts/lib/migration_hygiene.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lib/skill_architecture_analysis.py",
+        "scripts/lib/verify_modular_migration.py",
         "scripts/lint_gpt_project.py",
+        "scripts/test_chat_template_deduplication.py",
+        "scripts/test_modular_parity.py",
+        "scripts/test_novel_github_actions.py",
+        "scripts/test_portable_template_assets.py",
         "scripts/test_project_integrity_contract.py",
+        "scripts/test_zip_roundtrip.py",
         "scripts/validate_distributions.py",
         "scripts/validate_gpt_builder_tests.py",
         "scripts/validate_opencode_runtime.py",
@@ -83,7 +96,9 @@
         "scripts/validate_stateful_behavior_contract.py",
         "scripts/validate_workflow_parity.py",
         "scripts/verify_reproducible_build.py",
-        "templates/romanprojekt/scripts/project_integrity.py"
+        "templates/romanprojekt/scripts/build_book.py",
+        "templates/romanprojekt/scripts/project_integrity.py",
+        "templates/romanprojekt/scripts/validate_book.py"
       ],
       "integration_manifests": [],
       "tools_verified": false,
@@ -98,11 +113,10 @@
     "release_ready": false
   },
   "legacy_plugin_plan": {
-    "result": "review_required",
-    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+    "result": "not_applicable"
   },
   "apply": {
-    "result": "changed"
+    "result": "no_changes"
   },
   "engine_migration": {
     "engine_required": "needs_review",
@@ -112,7 +126,22 @@
       "scripts/build_opencode_runtime.py",
       "scripts/build_project_package.py",
       "scripts/final_project_hygiene.py",
+      "scripts/lib/__init__.py",
+      "scripts/lib/activate_modular_skills.py",
+      "scripts/lib/canonical_skill_sources.py",
+      "scripts/lib/engine_package.py",
+      "scripts/lib/legacy_engine_assessment.py",
+      "scripts/lib/migration_hygiene.py",
+      "scripts/lib/project_model.py",
+      "scripts/lib/project_resource_audit.py",
+      "scripts/lib/skill_architecture_analysis.py",
+      "scripts/lib/verify_modular_migration.py",
+      "scripts/test_chat_template_deduplication.py",
+      "scripts/test_modular_parity.py",
+      "scripts/test_novel_github_actions.py",
+      "scripts/test_portable_template_assets.py",
       "scripts/test_project_integrity_contract.py",
+      "scripts/test_zip_roundtrip.py",
       "scripts/validate_gpt_builder_tests.py",
       "scripts/validate_opencode_runtime.py",
       "scripts/validate_release_readiness.py",
@@ -121,11 +150,25 @@
       "scripts/validate_workflow_parity.py",
       "scripts/verify_reproducible_build.py",
       "templates/romanprojekt/publishing/fix-epub-after-pandoc.py",
-      "templates/romanprojekt/scripts/project_integrity.py"
+      "templates/romanprojekt/scripts/build_book.py",
+      "templates/romanprojekt/scripts/project_integrity.py",
+      "templates/romanprojekt/scripts/validate_book.py"
     ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
     "engine_configuration_present": false,
     "engine_selftest_verified": false,
-    "plugin_repair_status": "legacy_plugin_requires_mapping",
+    "plugin_repair_status": "needs_rebuild_and_host_verification",
     "runtime_parity_status": "unverified",
     "automatic_plugin_repair": false,
     "automatic_engine_activation": false,
@@ -134,14 +177,36 @@
       "Classify candidate Python scripts as Plugin runtime requirements, tests, or build-only tools.",
       "If executable Plugin scripts are required, declare engine.resources and a real engine.selftest.",
       "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
-      "Validate all five distributions and test the Plugin in its actual host.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
       "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
     ]
   },
   "canonical_build_upgrade": {
     "status": "blocked",
-    "stage": "plugin_mapping_review",
-    "reason": "Review legacy Plugin semantics before enabling modern Plugin",
+    "stage": "artifact_verification",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": true
+    },
+    "artifacts": {
+      "status": "blocked",
+      "claude_plugin_errors": [
+        "Unsafe/forbidden Claude Plugin path: skills/romanplanering/assets/romanprojekt/.github/workflows/verify.yml",
+        "Unsafe/forbidden Claude Plugin path: skills/romanplanering/assets/romanprojekt/.github/workflows/build-book.yml",
+        "Unsafe/forbidden Claude Plugin path: skills/revisionssakerhet/assets/romanprojekt/.github/workflows/verify.yml",
+        "Unsafe/forbidden Claude Plugin path: skills/revisionssakerhet/assets/romanprojekt/.github/workflows/build-book.yml"
+      ]
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 4
+    },
+    "engine_recovery": {
+      "status": "review_required",
+      "reason": "Required Python scripts found, but no real scripts/selftest.py"
+    },
+    "runtime_parity_status": "unverified",
     "release_ready": false
   },
   "generic_discovery": {
@@ -150,8 +215,16 @@
     "source_files": [
       {
         "path": ".github/workflows/build-distributions.yml",
-        "sha256": "23a0f5a59e5575dc323b00d25c2285d0459de8ebc3c926fadebec24e4cde07fd",
-        "size": 4169,
+        "sha256": "976c97e31795d38f494c31ccdcb8d95296426da6f35bdcb77acda16b19f85969",
+        "size": 1585,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "53c11ae2dceb87f2113c7d8e8dea22c9f6eca084a518281961a00e95ea6ad98c",
+        "size": 1100,
         "candidate_roles": [
           "configuration_candidate"
         ]
@@ -175,15 +248,35 @@
         "candidate_roles": []
       },
       {
+        "path": "MIGRATION-NEXT-STEPS.md",
+        "sha256": "c4c1bf941181cbaac9d790eef1e8c68057437accd5b5e8e3a0bed94a069fa800",
+        "size": 1562,
+        "candidate_roles": []
+      },
+      {
+        "path": "MIGRATION-REPORT.json",
+        "sha256": "839f5dbed3548bcaf822d0ed4b9482e89d2e235d30911e210b1a4d4182086d87",
+        "size": 26618,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "MIGRATION-VALIDATION.md",
+        "sha256": "f5ca96f26812b7c6d8b0bc57368a08bb8777450bb06f5de7b39d7c2885031529",
+        "size": 1573,
+        "candidate_roles": []
+      },
+      {
         "path": "PROJECT.md",
-        "sha256": "16736009e219598beaf4876b6505bc6825744b9a8d61886d08cf13cb9068992f",
-        "size": 1459,
+        "sha256": "721eb1790f98c67ff4ff3d791edd44696ec7cc17aa166437122d700fe5c83289",
+        "size": 1711,
         "candidate_roles": []
       },
       {
         "path": "README.md",
-        "sha256": "d6f6c2a5ce1a5efd1b8304abafde71aab18c51778bde0938490cd4ad469fbc05",
-        "size": 7584,
+        "sha256": "c359cbc08abc88088d7ede687c6d43529562394ca1e31ba5a5d15620dd0b45b8",
+        "size": 7836,
         "candidate_roles": []
       },
       {
@@ -194,18 +287,18 @@
       },
       {
         "path": "STATUS.md",
-        "sha256": "c0756cd9eeca45674ecc462c6cc8637d76a2e6eb3d0974cb24143642f01eb941",
-        "size": 3529,
+        "sha256": "f535a261c155d47d50b37adb6423dfba7c678f61c54daa1f02483206d887d66e",
+        "size": 3781,
         "candidate_roles": []
       },
       {
         "path": "VERSION",
-        "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+        "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
         "size": 6,
         "candidate_roles": []
       },
       {
-        "path": "conversation-starters.md",
+        "path": "conversation-starters/prompts.md",
         "sha256": "ebfdea223833ddc925b987bec0013d702430f623d9a387c0accd5c2097873b2a",
         "size": 693,
         "candidate_roles": []
@@ -220,14 +313,14 @@
       },
       {
         "path": "gpt-instructions.md",
-        "sha256": "8d2c13afa4adae0ade6e9f3705d7658caf81826489da55eb40581b6207ea64fc",
-        "size": 7573,
+        "sha256": "58e99be8d44e069c3a3136ad0b87ee014b145bc20b0609b1342b17f39cd70ee2",
+        "size": 8116,
         "candidate_roles": []
       },
       {
         "path": "gpt-project.yaml",
-        "sha256": "eb2b47bb78557713c7d14cb7f5a0c8b9c38aebf0ab55d102c7b54fe86e20449c",
-        "size": 8926,
+        "sha256": "64ae689bc8d7a8312478b057321df86e9346e7f142de6b59dfcf94542fe8d26a",
+        "size": 14499,
         "candidate_roles": [
           "configuration_candidate"
         ]
@@ -278,8 +371,8 @@
       },
       {
         "path": "project-template-bundle.md",
-        "sha256": "b14a0f98b31a9422db62abe32b7f9916abb1d8bd6e2361dcccf265a2b8fe22a6",
-        "size": 50001,
+        "sha256": "4e30e4f77dc46c0704acfa6468fef2064934b5d83800b56788dc4aed6f83a8e3",
+        "size": 57141,
         "candidate_roles": []
       },
       {
@@ -323,6 +416,12 @@
         ]
       },
       {
+        "path": "runtime-policy/file-operations.md",
+        "sha256": "e82d2285ccc0e3588a962a9129d83747534321adc283a11850ce663d597a08f8",
+        "size": 458,
+        "candidate_roles": []
+      },
+      {
         "path": "schemas/artifact-contract.schema.json",
         "sha256": "750cf18e967c914ac0e46c5feef7cf2a2bcad7d714e5a832c8d1904116cc78e9",
         "size": 291,
@@ -334,6 +433,14 @@
         "path": "schemas/capability-contract.schema.json",
         "sha256": "6948116a52e184c2f1bad0131179b8db5ccda796b46fbdb7788570215cc5cd97",
         "size": 285,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/skill-contract.schema.json",
+        "sha256": "b26be8efbe7c5996b19a3c6cde0acb8ecf3997f6226d3ff2d472ccbcc73622a3",
+        "size": 2050,
         "candidate_roles": [
           "configuration_candidate"
         ]
@@ -372,8 +479,8 @@
       },
       {
         "path": "scripts/build_distributions.py",
-        "sha256": "3fe795cce9069a05bb291666ee5ebcdaf3b57b6478c1e06b9dd79c25124ff981",
-        "size": 18414,
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -403,9 +510,121 @@
         ]
       },
       {
+        "path": "scripts/lib/__init__.py",
+        "sha256": "2e2bd04e3cf069e693764105d346c9343ae0fb7965553b8de37c0d04b073af5e",
+        "size": 49,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/activate_modular_skills.py",
+        "sha256": "016a0cfad5e08a93eb583098f167ae88368f2bc162c60bbe99a6ce2e653208d0",
+        "size": 8063,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/legacy_engine_assessment.py",
+        "sha256": "2c4089bf83c445fb0b4787f1e076d3675d2073530b4cda1d9e761cc56bb538a3",
+        "size": 3838,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/migration_hygiene.py",
+        "sha256": "8e3e3401c6670426a98fd51aedcb8ae5375fb6a119975efcc9cca2e0b7d7fd2f",
+        "size": 5113,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/skill_architecture_analysis.py",
+        "sha256": "f809c38a242528c8fcae5bdf8153c95148eb71f4ea64b425bb1516ab3f58c7bf",
+        "size": 1787,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/verify_modular_migration.py",
+        "sha256": "3a663d8c25d18652bf2a2cfa41e6ab9fa9f90d97bc3c7414b085eb7152ca95b6",
+        "size": 3734,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "scripts/lint_gpt_project.py",
-        "sha256": "c394fcacff12e69f0a5ce18579fba83c3cce17e28a678f6b7eba83ebb68f5b83",
-        "size": 8086,
+        "sha256": "98cae6ac1a9998fde7db1f0e335bd78fbef04107e982ebbdf45e09da8b330133",
+        "size": 21138,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_chat_template_deduplication.py",
+        "sha256": "925f7643c74392474537f55083a629845764fe8cbf8d23c7b3d6af18ffcdd6e5",
+        "size": 1293,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_modular_parity.py",
+        "sha256": "adf5f2fc5a140f17736a463619d6d50e315ea428cecb37d4eb07ba36302bf54f",
+        "size": 1243,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_novel_github_actions.py",
+        "sha256": "5e9480c0bcb88067013d95c1e84ad0d8e9ad0fb320c6249d3ba0b6bd548c92ff",
+        "size": 1721,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_portable_template_assets.py",
+        "sha256": "5a75432f5bf492c7f33cb651c2ffb35f44e15b42948a4e5e9f22eae2e12269ee",
+        "size": 1610,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -419,9 +638,25 @@
         ]
       },
       {
+        "path": "scripts/test_zip_roundtrip.py",
+        "sha256": "89f37fe7115b5f0be19386b8099b88346a69f77650b68b817d3722625ea056a5",
+        "size": 2399,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "scripts/validate_distributions.py",
-        "sha256": "819a2c0e6e915c1140b2ff891e5b22f3987318fc375bb46f7196d0a25d181df1",
-        "size": 10391,
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -443,9 +678,17 @@
         ]
       },
       {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "scripts/validate_release_readiness.py",
-        "sha256": "50ea31a0f340aa93885f2a80391c58ee66cbc41770f10613f8b197cc4869755d",
-        "size": 2406,
+        "sha256": "a063d702491465d5e874813f49722e57e626643f6a7c12b4d7792239ee4f33d2",
+        "size": 1495,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -468,8 +711,8 @@
       },
       {
         "path": "scripts/validate_workflow_parity.py",
-        "sha256": "a2987b3c32da3720972e1d509dc1062f13f71d7c96b7bc4c2f8747f894d1daef",
-        "size": 1676,
+        "sha256": "a603d0262ea833f7b0c9ffb58e1fef26982caf8d1c03365d0081d5f51e54d825",
+        "size": 1483,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -483,9 +726,93 @@
         ]
       },
       {
+        "path": "src/instructions/assembly.json",
+        "sha256": "fed15025ebba12628065fbc8e8bd26df78fc2e9030fa4e7011d3a58dd0520920",
+        "size": 1479,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/instructions/core.md",
+        "sha256": "9a2b0d6bfd076bc0f6cb8c645a79cd7046ce69eada2f3a07817d9b50c79f1277",
+        "size": 2284,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/kapitelproduktion/behavior.md",
+        "sha256": "2bee797a2fd0a6d944ef2e4437263ceb0883102370dc905ed0e7a45615cf2879",
+        "size": 1202,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/publicering/behavior.md",
+        "sha256": "2654bb6e789ea125fa8c12c9303451f077d9adfe39903c2f844c02ca8b0ef84d",
+        "size": 1019,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/revisionssakerhet/behavior.md",
+        "sha256": "46b6d5d8c63ebb21f809174933f2982de58f97eaa23ac8f06bb590896a9cb6c0",
+        "size": 2300,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/romanplanering/behavior.md",
+        "sha256": "8468444d585dd759bf2520f9c0c61ad556f058700cb0c8765aa9c910933ebe36",
+        "size": 1311,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude-plugin.md.tpl",
+        "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e",
+        "size": 735,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.opencode.md.tpl",
+        "sha256": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271",
+        "size": 1680,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.plugin.md.tpl",
+        "sha256": "19f8612425f986a2369ac8179d3ecad9a35edf57bafc193a4237aefb62a9740e",
+        "size": 1608,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/START-HERE.chat.md.tpl",
+        "sha256": "843496700b9f88e484a0c01d353b77016ddb4c4eea5c3feae6e5b54944f1918e",
+        "size": 859,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/romanprojekt/.github/workflows/build-book.yml",
+        "sha256": "57de96766a0396b408236e5fb74d5da390109720d295fa613f296b899517f51a",
+        "size": 1163,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "templates/romanprojekt/.github/workflows/verify.yml",
+        "sha256": "4471da8b229af160ba79ac556f04281d2ef3387da8a6215f8ae426feb75dc5b1",
+        "size": 442,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
         "path": "templates/romanprojekt/README.md",
-        "sha256": "24138a8e36f3ff0aea6b749d12e8ddb44736c617359f2c8d04315108561644ea",
-        "size": 2242,
+        "sha256": "fd88c96cc11fe62d7e68e736b92b1e43a8b4436a305899e0f85492ded76fabd9",
+        "size": 3492,
         "candidate_roles": []
       },
       {
@@ -621,9 +948,25 @@
         "candidate_roles": []
       },
       {
+        "path": "templates/romanprojekt/scripts/build_book.py",
+        "sha256": "ef053dcab06bcfd48c73a0caa0a301b061e71774133e995797844e31fbf3320a",
+        "size": 3432,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
         "path": "templates/romanprojekt/scripts/project_integrity.py",
         "sha256": "55befd42c38c88b6bbad408814528dc393baaf31b0fd3961468b35a58fb501d4",
         "size": 30563,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "templates/romanprojekt/scripts/validate_book.py",
+        "sha256": "0786ac9156518d270952363733ba8959e73f99fb976a37d65f04b33b633d7514",
+        "size": 1898,
         "candidate_roles": [
           "script_candidate"
         ]
@@ -674,21 +1017,42 @@
         "scripts/build_opencode_runtime.py",
         "scripts/build_project_package.py",
         "scripts/final_project_hygiene.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/activate_modular_skills.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/legacy_engine_assessment.py",
+        "scripts/lib/migration_hygiene.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lib/skill_architecture_analysis.py",
+        "scripts/lib/verify_modular_migration.py",
         "scripts/lint_gpt_project.py",
+        "scripts/test_chat_template_deduplication.py",
+        "scripts/test_modular_parity.py",
+        "scripts/test_novel_github_actions.py",
+        "scripts/test_portable_template_assets.py",
         "scripts/test_project_integrity_contract.py",
+        "scripts/test_zip_roundtrip.py",
         "scripts/validate_distributions.py",
+        "scripts/validate_generated_delivery.py",
         "scripts/validate_gpt_builder_tests.py",
         "scripts/validate_opencode_runtime.py",
+        "scripts/validate_portable_skills.py",
         "scripts/validate_release_readiness.py",
         "scripts/validate_runtime_parity.py",
         "scripts/validate_stateful_behavior_contract.py",
         "scripts/validate_workflow_parity.py",
         "scripts/verify_reproducible_build.py",
         "templates/romanprojekt/publishing/fix-epub-after-pandoc.py",
-        "templates/romanprojekt/scripts/project_integrity.py"
+        "templates/romanprojekt/scripts/build_book.py",
+        "templates/romanprojekt/scripts/project_integrity.py",
+        "templates/romanprojekt/scripts/validate_book.py"
       ],
       "configuration_candidate": [
         ".github/workflows/build-distributions.yml",
+        ".github/workflows/ci.yml",
+        "MIGRATION-REPORT.json",
         "gpt-project.yaml",
         "project-status.yaml",
         "reconstructed-canonical/plugin-migration-plan.json",
@@ -698,9 +1062,13 @@
         "runtime-parity.yaml",
         "schemas/artifact-contract.schema.json",
         "schemas/capability-contract.schema.json",
+        "schemas/skill-contract.schema.json",
         "schemas/test-manifest.schema.json",
         "schemas/tool-contract.schema.json",
         "schemas/workspace-state-contract.schema.json",
+        "src/instructions/assembly.json",
+        "templates/romanprojekt/.github/workflows/build-book.yml",
+        "templates/romanprojekt/.github/workflows/verify.yml",
         "templates/romanprojekt/project-manifest.json",
         "templates/romanprojekt/publishing/metadata.yaml",
         "tests/stateful-regression-cases.json",
@@ -723,15 +1091,23 @@
     ],
     "possible_stale_versions": [
       {
+        "file": "README.md",
+        "mentioned_versions": [
+          "1.6.25"
+        ]
+      },
+      {
         "file": "PROJECT.md",
         "mentioned_versions": [
-          "1.5.1"
+          "1.5.1",
+          "1.6.25"
         ]
       },
       {
         "file": "STATUS.md",
         "mentioned_versions": [
-          "1.5.1"
+          "1.5.1",
+          "1.6.25"
         ]
       }
     ],
@@ -772,7 +1148,7 @@
     },
     {
       "id": "distributions",
-      "title": "Bygg och kontrollera fem distributioner",
+      "title": "Bygg och kontrollera aktiverade distributioner",
       "status": "pending_or_blocked"
     },
     {
@@ -789,5 +1165,15 @@
   "next_step": {
     "id": "engine",
     "title": "Bedöm och installera kanonisk byggmotor"
+  },
+  "final_resolution": {
+    "version": "1.4.0",
+    "source_commit": "3db8785fd2c09036dc62fd8a6bf0f0d159a5095d",
+    "builder_version": "1.7.1",
+    "initial_blocker_resolved": "Complete romanprojekt.zip asset avoids forbidden outer .github paths while preserving 30 byte-identical template files",
+    "engine": "declared with executable project integrity selftest",
+    "local_status": "pass",
+    "host_runtime_verified": false,
+    "release_ready": false
   }
 }

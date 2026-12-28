@@ -9,7 +9,7 @@ def build(root:Path,version:str,target:Path)->dict:
     for name in ["build","dist"]:
         p=root/name
         if p.exists(): shutil.rmtree(p)
-    cmds=[["scripts/build_distributions.py","--output-dir","dist","--version",version],["scripts/build_opencode_runtime.py","--version",version],["scripts/build_project_package.py","--version",version],["scripts/build_delivery_metadata.py","--version",version]]
+    cmds=[["scripts/build_distributions.py","--project-root",".","--version",version]]
     for cmd in cmds:
         subprocess.run([sys.executable,*cmd],cwd=root,check=True)
     target.mkdir(parents=True,exist_ok=True)

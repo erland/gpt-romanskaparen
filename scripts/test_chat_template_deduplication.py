@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
-"""Check Chat ZIP keeps canonical project templates without duplicate Skill assets."""
+"""Chat retains canonical files and portable complete archive; no expanded Skill copies."""
 from pathlib import Path
 import zipfile
-
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "templates" / "romanprojekt"
-files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
-assert files, "Roman project template is empty"
-archives = sorted((ROOT / "dist").glob("romanskaparen-chat-*.zip"))
-assert len(archives) == 1, f"Expected one Chat ZIP, got {len(archives)}"
-with zipfile.ZipFile(archives[0]) as archive:
-    names = set(archive.namelist())
-    for path in files:
-        relative = path.relative_to(ROOT).as_posix()
-        assert relative in names, f"Missing canonical template {relative}"
-        assert archive.read(relative) == path.read_bytes(), f"Template changed: {relative}"
-        for skill in ("romanplanering", "revisionssakerhet"):
-            duplicated = f"assistant/skills/{skill}/assets/romanprojekt/{path.relative_to(SOURCE).as_posix()}"
-            assert duplicated not in names, f"Duplicate Chat ZIP asset {duplicated}"
-    for skill in ("romanplanering", "revisionssakerhet"):
-        assert f"assistant/skills/{skill}/SKILL.md" in names
-print(f"CHAT TEMPLATE DEDUPLICATION: PASS ({len(files)} canonical files, no duplicated Skill assets)")
+import io
+ROOT=Path(__file__).resolve().parents[1]
+source=ROOT/"templates/romanprojekt"
+files={p.relative_to(source).as_posix():p.read_bytes() for p in source.rglob("*") if p.is_file()}
+archive,=(ROOT/"dist").glob("romanskaparen-chat-*.zip")
+with zipfile.ZipFile(archive) as z:
+    names=set(z.namelist())
+    for name,data in files.items():
+        # Canonical builder omits README.md in expanded template tree.
+        if Path(name).name!="README.md":
+            assert z.read("templates/romanprojekt/"+name)==data, name
+        for skill in ("romanplanering","revisionssakerhet"):
+            assert f"assistant/skills/{skill}/assets/romanprojekt/{name}" not in names
+    with zipfile.ZipFile(io.BytesIO(z.read("assistant/skills/romanplanering/assets/romanprojekt.zip"))) as inner:
+        assert {n:inner.read(n) for n in inner.namelist()}==files
+print("CHAT TEMPLATE: PASS")

@@ -11,24 +11,35 @@ analysis:
     strategy: peer_candidates
     candidates:
     - runtime_id: chatgpt_chat
-      suitability: ready
+      suitability: reduced
       activate_by_default: true
-      reason: Existing portable Chat package carries instructions, knowledge and the
-        complete roman project template.
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
     - runtime_id: claude_project
       suitability: reduced
-      activate_by_default: false
-      reason: The writing method is portable, but safe ZIP transactions and deterministic
-        project_integrity.py execution must be verified before activation.
-    - runtime_id: opencode
-      suitability: ready
       activate_by_default: true
-      reason: Native workspace, filesystem and shell fit the revision-locked project
-        model and deterministic integrity script particularly well.
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
+    - runtime_id: claude_skills
+      suitability: reduced
+      activate_by_default: true
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
+    - runtime_id: opencode
+      suitability: reduced
+      activate_by_default: true
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
     - runtime_id: openai_plugin
       suitability: reduced
-      activate_by_default: false
-      reason: Requires host Python/archive materialization; fail closed if unavailable.
+      activate_by_default: true
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
+    - runtime_id: claude_plugin
+      suitability: reduced
+      activate_by_default: true
+      reason: Paketerad; faktisk säker ZIP-/Python-transaktion måste verifieras i
+        värdmiljön.
 model_robustness:
   level: stateful
   rationale: File-based novel work persists across turns in a revision-locked project
@@ -41,12 +52,12 @@ model_robustness:
   resume_recovery: true
   instruction_adherence_evals: true
 instructions:
-  canonical: gpt-instructions.md
+  canonical: src/instructions/core.md
   mode: modular_skills
   core: src/instructions/core.md
   assembly: src/instructions/assembly.json
   file_work_manual: knowledge-upload/05-projektstruktur-och-synk.md
-  project_template_bundle: project-template-bundle.md
+  project_template_bundle: knowledge-upload/project-template-bundle.md
   integrity_tool: templates/romanprojekt/scripts/project_integrity.py
 capabilities:
   contract_version: 1
@@ -129,6 +140,12 @@ artifacts:
       requirement: required
       persistence: persistent
       multiplicity: one
+    engine_package:
+      kind: package
+      format: zip
+      requirement: required
+      persistence: persistent
+      multiplicity: one
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -183,18 +200,6 @@ tools:
     - init
     - commit
     - audit-legacy
-  - id: distribution-build
-    type: script
-    requirement: required
-    script: scripts/build_distributions.py
-    deterministic: true
-    mutates_workspace: conditional
-  - id: distribution-validation
-    type: script
-    requirement: required
-    script: scripts/validate_distributions.py
-    deterministic: true
-    mutates_workspace: false
 runtime:
   chat_zip:
     enabled: true
@@ -246,12 +251,11 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: opencode_workspace
-    builder: scripts/build_opencode_runtime.py
-    validator: scripts/validate_opencode_runtime.py
+    builder: scripts/build_distributions.py
+    validator: scripts/validate_distributions.py
     entrypoint: AGENTS.md
-    runtime_root: .opencode/romanskaparen
     state_authority: project-manifest.json
-    integrity_tool: .opencode/romanskaparen/templates/romanprojekt/scripts/project_integrity.py
+    integrity_tool: scripts/project_integrity.py
     layout:
       instructions: AGENTS.md
       config: opencode.json
@@ -264,15 +268,6 @@ runtime:
     skills:
       enabled: true
       directory: .opencode/skills
-      definitions:
-      - id: gpt-project-workflow
-        name: gpt-project-workflow
-        description: Planera, återuppta och fortsätt ett GPT Byggaren-projekt utifrån
-          faktisk projektstatus.
-        references:
-        - docs/dynamic-planning.md
-        - docs/resume-flow.md
-        - docs/next-step-recommendation.md
     validation:
       require_agents_md: true
       require_runtime_contract: true
@@ -293,7 +288,7 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: skills_first
-    entrypoint: skills/romanprojekt/SKILL.md
+    entrypoint: skills/romanplanering/SKILL.md
     code_execution: required
     workspace: required_host_runtime
     conversation_fallback: false
@@ -315,16 +310,22 @@ runtime:
       require_skill_frontmatter: true
   custom_gpt:
     enabled: false
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 ci:
   enabled: true
-  workflow: .github/workflows/build-distributions.yml
+  workflow: .github/workflows/ci.yml
 release:
   github:
     enabled: true
     workflow: .github/workflows/build-distributions.yml
     version_source: release_tag
 migration:
-  target: gpt-byggaren-1.6.25
+  target: gpt-byggaren-1.7.1
   type: existing-project-conversion
   preserve_domain_behavior: true
   preserve_integrity_model: true
@@ -343,8 +344,10 @@ runtime_parity:
   registered_runtimes:
   - chatgpt_chat
   - claude_project
+  - claude_skills
   - opencode
   - openai_plugin
+  - claude_plugin
   compared_categories:
   - behavior
   - capability
@@ -361,6 +364,7 @@ build_system:
   - claude_project
   - claude_skills
   - opencode
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -392,11 +396,19 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
   manifest: true
   checksums: sha256
+  runtime_target_contract: 2
+  engine_version: 1.7.1
 knowledge_architecture:
   canonical_root: knowledge-upload
 structure:
@@ -448,30 +460,63 @@ skills:
     description: Starta projekt, synopsis, premiss och kapitelplan
     source: src/instructions/skills/romanplanering/behavior.md
     assets:
-    - templates/romanprojekt
-    scripts: []
-    references: []
+    - portable/romanprojekt.zip
+    scripts:
+    - templates/romanprojekt/scripts/project_integrity.py
+    references:
+    - knowledge-upload/05-projektstruktur-och-synk.md
+    - knowledge-upload/01-arbetsflode-och-nyborjarstod.md
+    - knowledge-upload/02-berattelsehantverk.md
+    - knowledge-upload/03-karaktarer-varld-och-kontinuitet.md
+    - knowledge-upload/04-genreguider.md
+    - knowledge-upload/project-template-bundle.md
   - id: kapitelproduktion
     name: kapitelproduktion
     description: Skriv och revidera kapitel med kontinuitetskrav
     source: src/instructions/skills/kapitelproduktion/behavior.md
-    scripts: []
-    references: []
+    scripts:
+    - templates/romanprojekt/scripts/project_integrity.py
+    references:
+    - knowledge-upload/05-projektstruktur-och-synk.md
+    - knowledge-upload/02-berattelsehantverk.md
+    - knowledge-upload/03-karaktarer-varld-och-kontinuitet.md
+    - knowledge-upload/04-genreguider.md
+    assets: []
   - id: revisionssakerhet
     name: revisionssakerhet
     description: Arbeta med ZIP, manifest, revisioner och integritetsverifiering
     source: src/instructions/skills/revisionssakerhet/behavior.md
     assets:
-    - templates/romanprojekt
+    - portable/romanprojekt.zip
     scripts:
     - templates/romanprojekt/scripts/project_integrity.py
     references:
     - knowledge-upload/05-projektstruktur-och-synk.md
+    - knowledge-upload/project-template-bundle.md
   - id: publicering
     name: publicering
     description: Exportera manuskript med reproducerbar publicering
     source: src/instructions/skills/publicering/behavior.md
-    scripts: []
+    scripts:
+    - templates/romanprojekt/scripts/project_integrity.py
+    - templates/romanprojekt/scripts/build_book.py
+    - templates/romanprojekt/scripts/validate_book.py
     references:
     - knowledge-upload/05-projektstruktur-och-synk.md
+    assets: []
   schema: schemas/skill-contract.schema.json
+  resource_policy: explicit
+build:
+  build_claude_plugin_zip: true
+engine:
+  enabled: true
+  resources:
+  - templates/romanprojekt
+  - scripts/test_project_integrity_contract.py
+  selftest: scripts/test_project_integrity_contract.py
+  required_files:
+  - templates/romanprojekt/scripts/project_integrity.py
+  - templates/romanprojekt/project-manifest.json
+  - templates/romanprojekt/scripts/build_book.py
+  - templates/romanprojekt/scripts/validate_book.py
+  release_repository: erland/gpt-romanskaparen

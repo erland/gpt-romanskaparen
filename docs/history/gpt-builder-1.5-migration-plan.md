@@ -1,3 +1,5 @@
+> Historiskt dokument före migreringen till 1.4.0; sökvägar och status kan vara inaktuella.
+
 # Konverteringsplan – GPT Byggaren 1.5.1
 
 **Projekt:** Romanskaparen  
