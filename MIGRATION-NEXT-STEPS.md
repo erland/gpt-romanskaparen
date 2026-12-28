@@ -1,6 +1,5 @@
 # Nästa steg
 
-1. Överför den migrerade projekt-ZIP-filen till erland/gpt-romanskaparen för granskning.
-2. Kör PR-CI och granska eventuella plattformsberoende skillnader.
-3. Verifiera live-aktivering, verkliga ZIP-transaktioner och Engine-fallback i värdarna samt bokexport med Pandoc/XeLaTeX.
-4. Publicera v1.4.0 först när relevanta gates är godkända.
+1. Granska patch-PR för 1.4.1 och invänta grön CI.
+2. Publicera v1.4.1 och importera Claude Plugin/Skills på nytt.
+3. Verifiera verkliga ZIP-transaktioner i värdarna samt bokexport med Pandoc/XeLaTeX.

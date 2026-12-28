@@ -10,3 +10,9 @@ Migrering från källcommit 3db8785fd2c09036dc62fd8a6bf0f0d159a5095d och senaste
 - [x] Lokal slutverifiering: kanonisk lint, regressionsgrindar, arkiv och kontrollsummor.
 
 Nästa: överför till GitHub och granska diff samt kör CI. Därefter verifiera faktisk ZIP- och Pythonhantering i varje värd, och testa publiceringsflöde med Pandoc/XeLaTeX inför release.
+
+## Patch 1.4.1 – Claude-import
+
+- [x] Ersätt nästlad ZIP med klartext-JSON och deterministisk materialiserare.
+- [x] Testa alla arkiv, byte-identisk mall, init/verify och felhantering.
+- [ ] Granska CI, publicera patch och verifiera faktisk Claude-import.
