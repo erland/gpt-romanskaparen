@@ -1,3 +1,5 @@
+> Historiskt dokument före migreringen till 1.4.0; sökvägar och status kan vara inaktuella.
+
 # Jämförelse med ursprungsinstruktionen
 
 Ursprungsfil: `gpt-romanskaparen-main 2.zip`

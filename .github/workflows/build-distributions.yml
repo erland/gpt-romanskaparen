@@ -20,12 +20,21 @@ jobs:
           TAG="${{ github.event.release.tag_name }}"
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || exit 1
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+      - run: python scripts/project_hygiene.py --project-root . --mode final
+      - run: python scripts/final_project_hygiene.py --project-root .
+      - run: python scripts/lint_gpt_project.py --project-root .
+      - run: python scripts/sync_portable_template.py --check
+      - run: python scripts/validate_gpt_builder_tests.py
       - run: python scripts/test_modular_parity.py
       - run: python scripts/test_project_integrity_contract.py
       - run: python scripts/test_zip_roundtrip.py
+      - run: python scripts/test_novel_github_actions.py
       - run: python scripts/validate_stateful_behavior_contract.py
-      - run: python scripts/build_distributions.py --project-root . --version "${{ steps.v.outputs.version }}" --targets project,chat,plugin,claude_project,claude_skills,opencode
+      - run: python scripts/build_distributions.py --project-root . --version "${{ steps.v.outputs.version }}" --targets project,chat,plugin,claude_project,claude_skills,claude_plugin,opencode
       - run: python scripts/validate_distributions.py --project-root .
+      - run: python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --require-current-targets
+      - run: python scripts/test_engine_package.py
+      - run: python scripts/validate_runtime_parity.py
       - run: python scripts/test_chat_template_deduplication.py
       - run: python scripts/test_portable_template_assets.py
       - run: python scripts/validate_workflow_parity.py

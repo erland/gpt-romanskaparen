@@ -1,3 +1,5 @@
+> Historiskt dokument före migreringen till 1.4.0; sökvägar och status kan vara inaktuella.
+
 # Ändringar i den filsäkra versionen
 
 ## Problem som åtgärdas

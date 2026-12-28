@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Six-artifact release gate with checksum and CRC validation."""
+"""Eight-archive release gate with checksum and CRC validation."""
 from pathlib import Path
 import argparse,hashlib,json,zipfile,sys
 r=Path(__file__).resolve().parents[1]
 a=argparse.ArgumentParser();a.add_argument('--version');a.add_argument('--dist');ns=a.parse_args()
 v=ns.version or (r/'VERSION').read_text().strip();dist=Path(ns.dist) if ns.dist else r/'dist'
-expected={f'romanskaparen-{name}-{v}.zip' for name in ['project','chat','plugin','claude-project','claude-skills','opencode']}
+expected={f'romanskaparen-{name}-{v}.zip' for name in ['project','chat','plugin','claude-project','claude-skills','claude-plugin','opencode','engine']}
 errors=[]
 manifest=dist/'DELIVERY-MANIFEST.json';checksums=dist/'SHA256SUMS.txt'
 if not manifest.exists():errors.append('missing manifest')

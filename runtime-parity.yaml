@@ -1,36 +1,58 @@
 schema_version: 1
 reference: gpt-project.yaml
 registered_runtimes:
-  - chatgpt_chat
-  - chatgpt_custom
-  - claude_project
-  - opencode
-  - openai_plugin
+- chatgpt_chat
+- claude_project
+- claude_skills
+- opencode
+- openai_plugin
+- claude_plugin
 compared_categories:
-  - behavior
-  - capability
-  - artifact
-  - workspace_state
-  - tool
+- behavior
+- capability
+- artifact
+- workspace_state
+- tool
 runtimes:
   chatgpt_chat:
-    suitability: ready
     active: true
-    contract: runtime-contracts/chatgpt-chat.json
-  chatgpt_custom:
-    suitability: ready
-    active: true
-    contract: runtime-contracts/chatgpt-custom.json
-  opencode:
-    suitability: ready
-    active: true
-    contract: runtime-contracts/opencode.json
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.
   claude_project:
-    suitability: reduced
-    active: false
-    reason: Deterministic ZIP transaction and project_integrity.py execution parity is not verified.
-  openai_plugin:
-    suitability: ready
     active: true
-    compatibility: ready_runtime_dependent
-    reason: Skills-first carries the canonical writing/project model; full file-based parity requires host workspace, archive, filesystem, code execution and persistent state capabilities.
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.
+  claude_skills:
+    active: true
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.
+  opencode:
+    active: true
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.
+  openai_plugin:
+    active: true
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.
+  claude_plugin:
+    active: true
+    suitability: runtime_dependent
+    structural_validation: pass
+    host_execution_verified: false
+    reason: Kräver verklig ZIP-materialisering, Python, filsystem och verifierad leverans;
+      textläge annars.

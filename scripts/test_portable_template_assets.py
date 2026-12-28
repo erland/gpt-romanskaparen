@@ -1,30 +1,27 @@
 #!/usr/bin/env python3
-"""Require complete canonical romanprojekt assets in portable skill runtimes."""
+"""Verify complete portable templates, including hidden novel-specific workflows."""
 from pathlib import Path
+import io
 import zipfile
-import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CONF = yaml.safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
-SOURCE = ROOT / "templates" / "romanprojekt"
-FILES = {p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob("*") if p.is_file()}
-assert FILES and {"project-manifest.json", "scripts/project_integrity.py", "revision-log.md"} <= FILES
-
-targets = {
-    "plugin": ["skills/romanplanering/assets/romanprojekt/", "skills/revisionssakerhet/assets/romanprojekt/"],
-    "claude-skills": ["skills/romanplanering/assets/romanprojekt/", "skills/revisionssakerhet/assets/romanprojekt/"],
-    "opencode": [".opencode/skills/romanplanering/assets/romanprojekt/", ".opencode/skills/revisionssakerhet/assets/romanprojekt/"],
-}
-for name, prefixes in targets.items():
-    candidates = sorted((ROOT / "dist").glob("romanskaparen-" + name + "-*.zip"))
-    assert candidates, f"Missing {name} distribution"
-    archive = candidates[-1]
-    with zipfile.ZipFile(archive) as z:
-        names = set(z.namelist())
-        for prefix in prefixes:
-            missing = {prefix + rel for rel in FILES} - names
-            assert not missing, f"{name}: missing {len(missing)} assets under {prefix}: {sorted(missing)[:5]}"
-            for rel in FILES:
-                assert z.read(prefix + rel) == (SOURCE / rel).read_bytes(), f"{name}: changed template {rel}"
-    print(f"{name}: {len(FILES)} templates verified")
-print("PORTABLE ROMANPROJEKT ASSETS: PASS")
+SOURCE = ROOT / "templates/romanprojekt"
+FILES = {p.relative_to(SOURCE).as_posix():p.read_bytes() for p in SOURCE.rglob("*") if p.is_file()}
+assert {".github/workflows/verify.yml", ".github/workflows/build-book.yml", "scripts/project_integrity.py"} <= set(FILES)
+targets = {"plugin":"skills", "claude-skills":"skills", "claude-plugin":"skills", "opencode":".opencode/skills","chat":"assistant/skills"}
+for target, prefix in targets.items():
+    archive, = (ROOT / "dist").glob(f"romanskaparen-{target}-*.zip")
+    with zipfile.ZipFile(archive) as outer:
+        for skill in ("romanplanering","revisionssakerhet"):
+            path=f"{prefix}/{skill}/assets/romanprojekt.zip"
+            with zipfile.ZipFile(io.BytesIO(outer.read(path))) as inner:
+                assert inner.testzip() is None
+                assert {n:inner.read(n) for n in inner.namelist()} == FILES
+            assert not any(n.startswith(f"{prefix}/{skill}/assets/romanprojekt/") for n in outer.namelist())
+        if target=="claude-plugin":
+            assert "skills/start/SKILL.md" in outer.namelist()
+    print(f"{target}: {len(FILES)} byte-identical template files")
+archive, = (ROOT / "dist").glob("romanskaparen-claude-project-*.zip")
+with zipfile.ZipFile(archive) as z:
+    assert z.read("project/knowledge/project-template-bundle.md") == (ROOT/"knowledge-upload/project-template-bundle.md").read_bytes()
+print("PORTABLE TEMPLATE ASSETS: PASS")

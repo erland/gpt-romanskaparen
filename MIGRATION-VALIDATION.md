@@ -1,17 +1,7 @@
-# Migration v1.1.0
+# Migreringsverifiering
 
-Canonical ursprungsinstruktion bevarad oförändrad. Fyra modulariserade färdighetsmoduler tillagda. Ursprunglig romanprojektmall, manifestkontrakt och revisionslås bevarade.
+Källans 30 mallfiler bevarade, inklusive revisioner, Pythonverktyg och valfria GitHub Actions. Canonical fyra skills behållna. Den första automatiska kopieringsmigreringen blockerades av Claude Plugins förbud mot direkta .github-sökvägar. Det löstes med en deterministisk, verifierad mall-ZIP som Skill-asset; ingen validator ändrades eller försvagades. Den genererade startskillen routar till samma fyra skills.
 
-## Engine-beslut
+Byggmotorns test, kanonisk lint, distributionsvalidering för sex mål, projektspecifika stateful regressioner, mallens innehåll, ZIP-roundtrip, workflow-paritet, kontrollsummor och separat Engine-test körs lokalt. Live-värdparitet, Github Actions och faktisk bokgenerering är inte verifierade.
 
-En separat stor distributionsmotor behövs inte för Romanskaparens runtime. `project_integrity.py` är däremot en **obligatorisk exekverbar resurs** för filbaserat arbete. Distributionen får bära en kopia av skriptet, men kan bara fullfölja revisionssäkra transaktioner om värden erbjuder Python, arbetsyta och ZIP-hantering. Claude Project och Plugin måste därför kontrollera detta per körning; annars ska arbetsflödet avbrytas, inte simuleras. Det äldre valfria `publishing`-skriptet och projektmallarna bevaras.
-
-## Avgränsning
-
-Deterministiska lokala tester verifierar paket och kodkontrakt; faktisk körning i ChatGPT Plugin eller Claude kan inte intygas av ett lokalt bygge.
-
-## Kontroller vid release
-
-`python scripts/lint_gpt_project.py --project-root .`, `python scripts/test_project_integrity_contract.py`, `python scripts/validate_stateful_behavior_contract.py`, `python scripts/validate_workflow_parity.py`, `python scripts/build_distributions.py --project-root . --version <version> --targets project,chat,plugin,claude_project,claude_skills,opencode`, `python scripts/validate_distributions.py --project-root .` och `python scripts/validate_release_readiness.py --version <version>`.
-
-Äldre skript för Custom GPT och den äldre distributören kvarstår enbart som historiska resurser och ska inte användas för nya releaser.
+OpenCode: originalmotorns generiska bokwrappers är inte kompatibla med projektets CLI. De exponeras därför inte. Publiceringsskillen behåller skriptresurserna och använder dem direkt med korrekta flaggor. Integritetswrappern erbjuder verify/status; init, audit-legacy och commit körs via deklarerat Pythonverktyg i godkänd shell. Live-körning i OpenCode återstår.
